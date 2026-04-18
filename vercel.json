@@ -1,0 +1,7 @@
+{
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/design-1", "dest": "/design-1.html" },
+    { "src": "/design-2", "dest": "/design-2.html" }
+  ]
+}
