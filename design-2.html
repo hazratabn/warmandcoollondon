@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Warm & Cool London – HVAC Heating & Cooling Experts</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0B1F3A;
+    --navy2:   #122848;
+    --amber:   #F59E0B;
+    --amber2:  #FBBF24;
+    --teal:    #0D9488;
+    --light:   #F8FAFC;
+    --mid:     #E2E8F0;
+    --text:    #1E293B;
+    --muted:   #64748B;
+    --white:   #FFFFFF;
+    --radius:  14px;
+    --shadow:  0 4px 24px rgba(11,31,58,.12);
+    --shadow2: 0 12px 48px rgba(11,31,58,.18);
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--white); }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(0,0,0,.3);
+  }
+  .header-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; height: 72px;
+  }
+  .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: linear-gradient(135deg, #F59E0B, #EF4444);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .logo-text { line-height: 1.1; }
+  .logo-text strong { color: var(--amber); font-size: 18px; font-weight: 800; letter-spacing: .5px; }
+  .logo-text span { color: #94A3B8; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; display: block; }
+
+  nav { display: flex; align-items: center; gap: 6px; }
+  nav a {
+    color: #CBD5E1; text-decoration: none; font-size: 13.5px; font-weight: 500;
+    padding: 6px 12px; border-radius: 8px; transition: all .2s;
+  }
+  nav a:hover { color: var(--white); background: rgba(255,255,255,.08); }
+  nav a.active { color: var(--amber); }
+
+  .btn-cta {
+    background: var(--amber); color: var(--navy); font-weight: 700;
+    font-size: 13px; padding: 10px 22px; border-radius: 50px;
+    text-decoration: none; letter-spacing: .3px; transition: all .2s;
+    border: none; cursor: pointer;
+  }
+  .btn-cta:hover { background: var(--amber2); transform: translateY(-1px); box-shadow: 0 4px 16px rgba(245,158,11,.4); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 560px;
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy2) 60%, #0D3D6B 100%);
+    display: flex; align-items: center; overflow: hidden; position: relative;
+  }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    max-width: 1200px; margin: 0 auto; padding: 80px 24px;
+    display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.3);
+    color: var(--amber); font-size: 12px; font-weight: 600; letter-spacing: 1px;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 50px; margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4vw, 54px); font-weight: 800;
+    color: var(--white); line-height: 1.15; margin-bottom: 18px;
+  }
+  .hero h1 em { color: var(--amber); font-style: normal; }
+  .hero p { color: #94A3B8; font-size: 17px; line-height: 1.7; margin-bottom: 32px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--amber); color: var(--navy); font-weight: 700;
+    padding: 14px 30px; border-radius: 50px; text-decoration: none;
+    font-size: 15px; transition: all .2s;
+  }
+  .btn-primary:hover { background: var(--amber2); transform: translateY(-2px); box-shadow: 0 6px 24px rgba(245,158,11,.4); }
+  .btn-outline {
+    border: 2px solid rgba(255,255,255,.25); color: var(--white);
+    padding: 14px 30px; border-radius: 50px; text-decoration: none;
+    font-size: 15px; font-weight: 600; transition: all .2s;
+  }
+  .btn-outline:hover { border-color: var(--amber); color: var(--amber); }
+
+  .hero-stats { display: flex; gap: 28px; margin-top: 36px; }
+  .stat { text-align: center; }
+  .stat strong { display: block; font-size: 26px; font-weight: 800; color: var(--amber); }
+  .stat span { font-size: 11px; color: #94A3B8; text-transform: uppercase; letter-spacing: 1px; }
+
+  .hero-card {
+    background: rgba(255,255,255,.06); backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,.12); border-radius: 24px;
+    padding: 32px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .hero-card-title { color: var(--amber); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; }
+  .hero-service {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.05); border-radius: 12px; padding: 14px 16px;
+    border: 1px solid rgba(255,255,255,.08); cursor: pointer; transition: all .2s;
+  }
+  .hero-service:hover { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.3); }
+  .hero-service .icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;
+  }
+  .icon-blue { background: rgba(59,130,246,.2); }
+  .icon-amber { background: rgba(245,158,11,.2); }
+  .icon-teal { background: rgba(13,148,136,.2); }
+  .hero-service h4 { color: var(--white); font-size: 14px; font-weight: 600; }
+  .hero-service p { color: #94A3B8; font-size: 12px; margin-top: 2px; }
+
+  /* ── TRUST BAR ── */
+  .trust-bar { background: var(--amber); padding: 14px 24px; }
+  .trust-bar-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; align-items: center;
+  }
+  .trust-item { display: flex; align-items: center; gap: 8px; color: var(--navy); font-weight: 600; font-size: 13px; }
+  .trust-item span { font-size: 16px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 24px; }
+  .container { max-width: 1200px; margin: 0 auto; }
+  .section-label { color: var(--teal); font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 10px; }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 42px); font-weight: 800; color: var(--navy); line-height: 1.2; margin-bottom: 16px;
+  }
+  .section-title em { color: var(--amber); font-style: normal; }
+  .section-sub { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 580px; }
+
+  /* ── SERVICES ── */
+  .services { background: var(--light); }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .service-card {
+    background: var(--white); border-radius: var(--radius);
+    padding: 36px 28px; text-align: center;
+    box-shadow: var(--shadow); border: 1px solid var(--mid);
+    transition: all .3s; cursor: pointer;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow2); }
+  .service-card.featured { background: var(--navy); border-color: var(--navy); }
+  .service-card .card-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; margin: 0 auto 20px;
+  }
+  .service-card h3 { font-size: 20px; font-weight: 700; margin-bottom: 10px; color: var(--navy); }
+  .service-card.featured h3 { color: var(--white); }
+  .service-card p { color: var(--muted); font-size: 14px; line-height: 1.6; margin-bottom: 24px; }
+  .service-card.featured p { color: #94A3B8; }
+  .btn-card {
+    display: inline-block; text-decoration: none;
+    padding: 10px 24px; border-radius: 50px; font-size: 13px; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-card-dark { background: var(--light); color: var(--navy); border: 2px solid var(--mid); }
+  .btn-card-dark:hover { border-color: var(--amber); color: var(--amber); }
+  .btn-card-amber { background: var(--amber); color: var(--navy); }
+  .btn-card-amber:hover { background: var(--amber2); }
+  .btn-card-white { background: var(--white); color: var(--navy); }
+  .btn-card-white:hover { background: var(--amber); }
+
+  /* ── REVIEWS ── */
+  .reviews { background: var(--white); }
+  .reviews-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 20px; margin-bottom: 48px; }
+  .rating-badge {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--light); border: 1px solid var(--mid);
+    border-radius: 50px; padding: 10px 20px;
+  }
+  .stars { color: var(--amber); font-size: 20px; letter-spacing: 2px; }
+  .rating-badge strong { font-size: 22px; font-weight: 800; color: var(--navy); }
+  .rating-badge span { color: var(--muted); font-size: 13px; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .review-card {
+    background: var(--light); border-radius: var(--radius);
+    padding: 28px; border: 1px solid var(--mid); position: relative;
+  }
+  .review-card::before {
+    content: '"'; position: absolute; top: 16px; right: 20px;
+    font-size: 72px; line-height: 1; color: var(--amber); opacity: .2;
+    font-family: serif;
+  }
+  .review-card p { color: var(--text); font-size: 14px; line-height: 1.7; margin-bottom: 16px; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .reviewer-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--navy); display: flex; align-items: center; justify-content: center;
+    color: var(--amber); font-weight: 700; font-size: 14px; flex-shrink: 0;
+  }
+  .reviewer strong { font-size: 13px; font-weight: 700; color: var(--navy); display: block; }
+  .reviewer span { font-size: 11px; color: var(--muted); }
+  .reviews-cta { text-align: center; margin-top: 36px; }
+
+  /* ── PROMO BANNER ── */
+  .promo {
+    background: linear-gradient(135deg, #0B1F3A 0%, #0D3D6B 50%, #065F46 100%);
+    padding: 70px 24px; position: relative; overflow: hidden;
+  }
+  .promo::after {
+    content: ''; position: absolute; right: -60px; top: -60px;
+    width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(245,158,11,.06); pointer-events: none;
+  }
+  .promo-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+  .promo h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px); color: var(--white); font-weight: 800; line-height: 1.2; margin-bottom: 20px;
+  }
+  .promo h2 em { color: var(--amber); font-style: normal; }
+  .promo p { color: #94A3B8; font-size: 16px; line-height: 1.7; margin-bottom: 28px; }
+  .promo-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-teal {
+    background: var(--teal); color: var(--white);
+    padding: 12px 24px; border-radius: 50px; text-decoration: none;
+    font-size: 14px; font-weight: 600; transition: all .2s;
+  }
+  .btn-teal:hover { background: #0F766E; transform: translateY(-1px); }
+  .promo-visual {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12);
+    border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 16px;
+  }
+  .promo-feature {
+    display: flex; align-items: center; gap: 14px;
+    background: rgba(255,255,255,.05); border-radius: 10px; padding: 14px 16px;
+  }
+  .promo-feature .check {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: rgba(245,158,11,.2); display: flex; align-items: center;
+    justify-content: center; color: var(--amber); font-weight: 700; flex-shrink: 0;
+  }
+  .promo-feature span { color: #CBD5E1; font-size: 14px; font-weight: 500; }
+
+  /* ── PACKAGES ── */
+  .packages { background: var(--light); }
+  .packages-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+  .package-card {
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--mid);
+    transition: all .3s;
+  }
+  .package-card:hover { transform: translateY(-4px); box-shadow: var(--shadow2); }
+  .package-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 64px;
+  }
+  .package-img.blue-bg { background: linear-gradient(135deg, #EFF6FF, #DBEAFE); }
+  .package-img.amber-bg { background: linear-gradient(135deg, #FFFBEB, #FEF3C7); }
+  .package-img.teal-bg { background: linear-gradient(135deg, #F0FDFA, #CCFBF1); }
+  .package-body { padding: 24px; }
+  .package-brand { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+  .package-name { font-size: 18px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+  .package-type { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+  .package-desc { font-size: 13px; line-height: 1.6; color: var(--muted); margin-bottom: 20px; }
+  .package-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(245,158,11,.1); color: var(--amber);
+    font-size: 11px; font-weight: 700; padding: 4px 10px;
+    border-radius: 50px; margin-bottom: 14px; border: 1px solid rgba(245,158,11,.2);
+  }
+  .btn-package {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--navy); color: var(--white);
+    padding: 11px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    transition: all .2s;
+  }
+  .btn-package:hover { background: var(--amber); color: var(--navy); }
+
+  /* ── BOILER SECTION ── */
+  .boiler { background: var(--white); }
+  .boiler-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .boiler-img-wrap { position: relative; border-radius: 20px; overflow: hidden; }
+  .boiler-img-wrap img { width: 100%; display: block; }
+  .boiler-img-placeholder {
+    height: 420px; background: linear-gradient(135deg, #EFF6FF, #E0F2FE);
+    border-radius: 20px; display: flex; align-items: center; justify-content: center;
+    font-size: 80px;
+  }
+  .boiler-badge-overlay {
+    position: absolute; bottom: 20px; left: 20px;
+    background: var(--navy); color: var(--white);
+    border-radius: 14px; padding: 16px 20px; backdrop-filter: blur(8px);
+  }
+  .boiler-badge-overlay strong { display: block; font-size: 16px; font-weight: 700; }
+  .boiler-badge-overlay span { font-size: 12px; color: #94A3B8; }
+  .checklist { list-style: none; display: flex; flex-direction: column; gap: 12px; margin: 24px 0; }
+  .checklist li {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 15px; color: var(--text); font-weight: 500;
+  }
+  .checklist li .tick {
+    width: 28px; height: 28px; border-radius: 8px;
+    background: rgba(245,158,11,.15); display: flex; align-items: center;
+    justify-content: center; color: var(--amber); font-size: 14px; flex-shrink: 0;
+  }
+
+  /* ── SERVICING ── */
+  .servicing {
+    background: linear-gradient(135deg, var(--navy) 0%, #122848 100%);
+    padding: 80px 24px;
+  }
+  .servicing-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .servicing .section-title { color: var(--white); }
+  .servicing .section-label { color: var(--amber); }
+  .servicing .section-sub { color: #94A3B8; }
+  .servicing p { color: #94A3B8; font-size: 15px; line-height: 1.7; margin-bottom: 16px; }
+  .service-cards-small { display: flex; flex-direction: column; gap: 14px; }
+  .service-small {
+    background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 20px 22px; display: flex; align-items: flex-start; gap: 16px;
+  }
+  .service-small .icon-sm {
+    width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 20px;
+  }
+  .service-small h4 { color: var(--white); font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .service-small p { color: #94A3B8; font-size: 13px; line-height: 1.5; margin: 0; }
+
+  /* ── FOOTER ── */
+  footer { background: #050E1C; color: #64748B; padding: 60px 24px 30px; }
+  .footer-inner { max-width: 1200px; margin: 0 auto; }
+  .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; margin-top: 14px; color: #475569; }
+  .footer-col h4 { color: var(--white); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 16px; }
+  .footer-col a { display: block; color: #475569; text-decoration: none; font-size: 13px; margin-bottom: 8px; transition: color .2s; }
+  .footer-col a:hover { color: var(--amber); }
+  .footer-bottom {
+    border-top: 1px solid #1E293B; padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px; flex-wrap: wrap; gap: 10px;
+  }
+  .footer-bottom a { color: #475569; text-decoration: none; }
+  .footer-bottom a:hover { color: var(--amber); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero-inner, .promo-inner, .boiler-inner, .servicing-inner { grid-template-columns: 1fr; }
+    .hero-card { display: none; }
+    .services-grid, .packages-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <div class="logo-icon">🌡️</div>
+      <div class="logo-text">
+        <strong>WARM &amp; COOL LONDON</strong>
+        <span>Boilers · Heat Pumps · Air Con</span>
+      </div>
+    </a>
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#boilers">Boilers</a>
+      <a href="#heatpumps">Heat Pumps</a>
+      <a href="#aircon">Air Conditioning</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="btn-cta">Get In Touch</a>
+  </div>
+</header>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">⭐ In partnership with Quantum Gas Engineers</div>
+      <h1>London's <em>Premium</em><br/>Heating &amp; Cooling<br/>Specialists</h1>
+      <p>Boiler installations, heat pump upgrades, and air conditioning solutions — delivered by London's most trusted HVAC engineers since 2007.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Get a Free Quote</a>
+        <a href="#reviews" class="btn-outline">Read Reviews</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>17+</strong><span>Years Trading</span></div>
+        <div class="stat"><strong>90+</strong><span>Happy Reviews</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Google Rating</span></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="hero-card-title">Our Services</div>
+      <div class="hero-service">
+        <div class="icon icon-blue">🔥</div>
+        <div>
+          <h4>Boiler Services</h4>
+          <p>Installation, servicing &amp; maintenance</p>
+        </div>
+      </div>
+      <div class="hero-service">
+        <div class="icon icon-amber">♻️</div>
+        <div>
+          <h4>Heat Pumps</h4>
+          <p>Installation &amp; service — Vaillant, Daikin</p>
+        </div>
+      </div>
+      <div class="hero-service">
+        <div class="icon icon-teal">❄️</div>
+        <div>
+          <h4>Air Conditioning</h4>
+          <p>Domestic &amp; commercial install</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ── -->
+<div class="trust-bar">
+  <div class="trust-bar-inner">
+    <div class="trust-item"><span>🏅</span> Gas Safe Registered</div>
+    <div class="trust-item"><span>⭐</span> 4.9 Google Rating</div>
+    <div class="trust-item"><span>🔧</span> Heat Geek Accredited</div>
+    <div class="trust-item"><span>🛡️</span> Extended Guarantees</div>
+    <div class="trust-item"><span>📅</span> Serving London Since 2007</div>
+  </div>
+</div>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="section-label">What We Do</div>
+    <div class="section-title">Everything Your Home Needs<br/>to Stay <em>Comfortable</em></div>
+    <p class="section-sub">From boiler swaps to full heat pump installations — we handle it all with 5-star quality and care.</p>
+    <div class="services-grid">
+      <div class="service-card" id="boilers">
+        <div class="card-icon" style="background:#EFF6FF">🔥</div>
+        <h3>Boiler Services</h3>
+        <p>New boiler installation, annual servicing, repairs, and maintenance. We work exclusively with Vaillant — London's most reliable boiler brand.</p>
+        <a href="#boiler-detail" class="btn-card btn-card-dark">Boiler Services →</a>
+      </div>
+      <div class="service-card featured" id="heatpumps">
+        <div class="card-icon" style="background:rgba(245,158,11,.2)">♻️</div>
+        <h3>Heat Pumps</h3>
+        <p>Future-proof your home with an air-source heat pump. As simple and affordable as a boiler swap — with government grants available.</p>
+        <a href="#hp-detail" class="btn-card btn-card-amber">Get an Estimate →</a>
+      </div>
+      <div class="service-card" id="aircon">
+        <div class="card-icon" style="background:#F0FDFA">❄️</div>
+        <h3>Air Conditioning</h3>
+        <p>Domestic and commercial air conditioning installation and maintenance. Stay cool all summer long with our expert team.</p>
+        <a href="#contact" class="btn-card btn-card-dark">Keep Cool →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews" id="reviews">
+  <div class="container">
+    <div class="reviews-head">
+      <div>
+        <div class="section-label">Customer Reviews</div>
+        <div class="section-title">What Londoners Say<br/>About <em>Our Work</em></div>
+      </div>
+      <div class="rating-badge">
+        <div class="stars">★★★★★</div>
+        <strong>4.90</strong>
+        <span>from 90+ reviews</span>
+      </div>
+    </div>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <p>Hilton and team sorted out new boilers and a whole new heating system for us. We have had a brilliant experience with him. He is trustworthy and the heating is working well and bills are down. He is responsive to questions and queries.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">S</div>
+          <div>
+            <strong>Sonal P</strong>
+            <span>📍 Central London</span>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <p>Hilton carried out a fully satisfactory service and a repair on my Vaillant boiler. The job required two visits and the process was superbly managed by Haydn throughout with confirmations, reminders and arrival time updates on appointment timing.</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div>
+            <strong>Ralph H</strong>
+            <span>📍 Camden, London</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reviews-cta">
+      <a href="#contact" class="btn-primary">Check Out More Reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ── PROMO BANNER (Heat Pumps) ── -->
+<div class="promo" id="hp-detail">
+  <div class="promo-inner">
+    <div>
+      <div class="section-label" style="color:var(--amber)">Heat Pump Specialists</div>
+      <h2>Heat pumps are now as simple and <em>affordable</em> as a boiler swap</h2>
+      <p>With heat pump technology now widely used across Europe — even in cold climates — it's the smart, eco-friendly choice for any London home. Warm &amp; Cool London are fully accredited to handle everything.</p>
+      <div class="promo-actions">
+        <a href="#hp-packages" class="btn-primary">Our Heat Pump Options</a>
+        <a href="#contact" class="btn-teal">Get an Instant Estimate</a>
+        <a href="#contact" class="btn-outline">Heat Geek Projects</a>
+      </div>
+    </div>
+    <div class="promo-visual">
+      <div style="color:var(--amber);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Why Choose a Heat Pump?</div>
+      <div class="promo-feature">
+        <div class="check">✓</div>
+        <span>Leading brands: Vaillant, Toshiba &amp; Daikin</span>
+      </div>
+      <div class="promo-feature">
+        <div class="check">✓</div>
+        <span>Heat Geek accredited engineers</span>
+      </div>
+      <div class="promo-feature">
+        <div class="check">✓</div>
+        <span>Extended manufacturer guarantees</span>
+      </div>
+      <div class="promo-feature">
+        <div class="check">✓</div>
+        <span>5-star customer service every time</span>
+      </div>
+      <div class="promo-feature">
+        <div class="check">✓</div>
+        <span>We service heat pumps too!</span>
+      </div>
+      <a href="#contact" class="btn-primary" style="margin-top:8px;text-align:center;display:block">Start Your Heat Pump Journey →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ── HEAT PUMP PACKAGES ── -->
+<section class="packages" id="hp-packages">
+  <div class="container">
+    <div class="section-label">Heat Pump Packages</div>
+    <div class="section-title">Our <em>Heat Pump</em> Range</div>
+    <p class="section-sub">7-year guarantees included. Industry-leading air-source heat pumps selected for London homes.</p>
+    <div class="packages-grid">
+      <div class="package-card">
+        <div class="package-img blue-bg">🌬️</div>
+        <div class="package-body">
+          <div class="package-brand">Vaillant</div>
+          <div class="package-name">AroTherm Split</div>
+          <div class="package-type">Air-Water Heat Pump</div>
+          <div class="package-badge">⭐ 7 Year Guarantee</div>
+          <div class="package-desc">A low carbon heating and hot water solution. Available in 3.5kW, 5kW, 7kW, 10kW &amp; 12kW outputs. Ideal for retro-fit and new builds. Eligible for the Boiler Upgrade Scheme Grant.</div>
+          <a href="#contact" class="btn-package">Online Heat Pump Estimate</a>
+        </div>
+      </div>
+      <div class="package-card">
+        <div class="package-img amber-bg">🔄</div>
+        <div class="package-body">
+          <div class="package-brand">Viessmann</div>
+          <div class="package-name">Vitocal</div>
+          <div class="package-type">Air-Water Heat Pump</div>
+          <div class="package-badge">⭐ 7 Year Guarantee</div>
+          <div class="package-desc">Advanced inverter-driven compressor with COP of up to 5.0. Versatile system compatibility — ideal for radiators, underfloor heating &amp; fan coil units. Smart home integration included.</div>
+          <a href="#contact" class="btn-package">Online Heat Pump Estimate</a>
+        </div>
+      </div>
+      <div class="package-card">
+        <div class="package-img teal-bg">❄️</div>
+        <div class="package-body">
+          <div class="package-brand">Daikin</div>
+          <div class="package-name">Altherma 3</div>
+          <div class="package-type">Air-Water Heat Pump</div>
+          <div class="package-badge">⭐ 7 Year Guarantee</div>
+          <div class="package-desc">High-performance Bluevolution technology with COP up to 5.1. Compatible with radiators, underfloor &amp; fan coil. Compact space-saving design for straightforward installation.</div>
+          <a href="#contact" class="btn-package">Online Heat Pump Estimate</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOILER DETAIL ── -->
+<section class="boiler" id="boiler-detail">
+  <div class="container">
+    <div class="boiler-inner">
+      <div class="boiler-img-wrap">
+        <div class="boiler-img-placeholder">🏠</div>
+        <div class="boiler-badge-overlay">
+          <strong>Warm &amp; Cool London</strong>
+          <span>Warming London homes since 2007</span>
+        </div>
+      </div>
+      <div>
+        <div class="section-label">London's Premium Heating Specialist</div>
+        <div class="section-title">Vaillant Boiler<br/><em>Installation &amp; Servicing</em></div>
+        <p class="section-sub" style="margin-bottom:0">At Warm and Cool London, we put quality, reliability and eco-friendliness at the forefront — which is why we exclusively work with the Vaillant range.</p>
+        <p style="color:var(--muted);font-size:15px;line-height:1.7;margin:16px 0">Vaillant Boilers are known for their high performance, dependability, and exceptional quality, making them an excellent choice for any property.</p>
+        <ul class="checklist">
+          <li><span class="tick">✓</span> Leading boiler brands</li>
+          <li><span class="tick">✓</span> Extended guarantees</li>
+          <li><span class="tick">✓</span> 5 star customer service</li>
+          <li><span class="tick">✓</span> We service boilers too!</li>
+        </ul>
+        <a href="#boiler-packages" class="btn-primary">Visit Boiler Page</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOILER PACKAGES ── -->
+<section class="packages" style="background:var(--navy)" id="boiler-packages">
+  <div class="container">
+    <div class="section-label" style="color:var(--amber)">Boiler Packages</div>
+    <div class="section-title" style="color:var(--white)">Our <em>Vaillant</em> Boiler Range</div>
+    <p class="section-sub" style="color:#94A3B8">10-year guarantees included. Industry-leading combi boilers for every London home.</p>
+    <div class="packages-grid" style="margin-top:48px">
+      <div class="package-card">
+        <div class="package-img" style="background:linear-gradient(135deg,#F0FDF4,#DCFCE7);font-size:64px">⚡</div>
+        <div class="package-body">
+          <div class="package-brand">Vaillant</div>
+          <div class="package-name">ecoFit Pure</div>
+          <div class="package-type">Pure 25 – 30 – 35</div>
+          <div class="package-badge">⭐ 10 Year Guarantee</div>
+          <div class="package-desc">If space is at a premium in your home, the cupboard-size ecoFIT Pure boiler is the choice for you. Designed to be flexible, with a rear flue option.</div>
+          <a href="#contact" class="btn-package">More on Vaillant Boilers</a>
+        </div>
+      </div>
+      <div class="package-card">
+        <div class="package-img" style="background:linear-gradient(135deg,#FFFBEB,#FEF9C3);font-size:64px">🔧</div>
+        <div class="package-body">
+          <div class="package-brand">Vaillant</div>
+          <div class="package-name">ecoTec Pro</div>
+          <div class="package-type">Pro 24 – 28 – 30</div>
+          <div class="package-badge">⭐ 10 Year Guarantee</div>
+          <div class="package-desc">The ideal solution for small-to-medium homes needing instant hot water. Modulating technology adapts to provide heat only when you need it.</div>
+          <a href="#contact" class="btn-package">More on Vaillant Boilers</a>
+        </div>
+      </div>
+      <div class="package-card">
+        <div class="package-img" style="background:linear-gradient(135deg,#EFF6FF,#BFDBFE);font-size:64px">🏆</div>
+        <div class="package-body">
+          <div class="package-brand">Vaillant</div>
+          <div class="package-name">ecoTec Plus 2</div>
+          <div class="package-type">25 – 32 – 37 – 40</div>
+          <div class="package-badge">⭐ 10 Year Guarantee</div>
+          <div class="package-desc">Extremely reliable and displaying all the in-built quality Vaillant is known for — a stylish, modern and extremely efficient combi boiler, perfect for any home.</div>
+          <a href="#contact" class="btn-package">More on Vaillant Boilers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICING ── -->
+<section class="servicing">
+  <div class="servicing-inner container">
+    <div>
+      <div class="section-label">Maintenance &amp; Repairs</div>
+      <div class="section-title">Understanding Boiler<br/>Servicing &amp; Repairs</div>
+      <p>Recognising when you require a boiler service versus a heating repair is vital. Boiler servicing — akin to a car's MOT — is an annual check-up for safety, efficiency, and performance.</p>
+      <p>Boiler repairs are required when a breakdown occurs. Our standard servicing and "Cosy Plan" service plan ensures your boiler stays in perfect health all year round.</p>
+      <a href="#contact" class="btn-primary" style="margin-top:8px;display:inline-block">Book Your Service</a>
+    </div>
+    <div class="service-cards-small">
+      <div class="service-small">
+        <div class="icon-sm" style="background:rgba(245,158,11,.15)">🔍</div>
+        <div>
+          <h4>Annual Boiler Service</h4>
+          <p>Safety and efficiency check — your boiler's yearly MOT to keep everything running perfectly.</p>
+        </div>
+      </div>
+      <div class="service-small">
+        <div class="icon-sm" style="background:rgba(59,130,246,.15)">🛠️</div>
+        <div>
+          <h4>Boiler Repairs</h4>
+          <p>Fast, reliable repair service when your boiler stops producing heating or hot water.</p>
+        </div>
+      </div>
+      <div class="service-small">
+        <div class="icon-sm" style="background:rgba(13,148,136,.15)">📋</div>
+        <div>
+          <h4>Cosy Plan Service Cover</h4>
+          <p>Our annual cover plan for complete peace of mind — one fixed price for the whole year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT / FOOTER ── -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div style="display:flex;align-items:center;gap:10px">
+          <div style="width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#F59E0B,#EF4444);display:flex;align-items:center;justify-content:center;font-size:18px">🌡️</div>
+          <div style="color:#CBD5E1;font-weight:800;font-size:15px">WARM &amp; COOL LONDON</div>
+        </div>
+        <p>London's premium HVAC heating &amp; cooling specialists. Boilers, heat pumps &amp; air conditioning since 2007.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <a href="#">Boiler Installation</a>
+        <a href="#">Boiler Servicing</a>
+        <a href="#">Heat Pumps</a>
+        <a href="#">Air Conditioning</a>
+        <a href="#">Boiler Repairs</a>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#">About Us</a>
+        <a href="#">Reviews</a>
+        <a href="#">Knowledge Vault</a>
+        <a href="#">Existing Customers</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-col">
+        <h4>Get In Touch</h4>
+        <a href="#">📞 Call Us Today</a>
+        <a href="#">📧 Send an Email</a>
+        <a href="#">📍 Serving All London</a>
+        <a href="#">💬 Live Chat</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Warm &amp; Cool London. All rights reserved.</span>
+      <div style="display:flex;gap:20px">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms</a>
+        <a href="#">Cookie Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
